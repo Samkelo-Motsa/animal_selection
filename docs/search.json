@@ -84,11 +84,60 @@
     "text": "In this lecture, we introduce the concept of genomic selection and the data that makes it possible. We begin by defining what genomic data is and what it looks like in practice from SNP chips and genotype matrices to the marker maps that describe them. We then cover the fundamentals of quality control (QC) for genomic data, including the common filters applied to markers and samples before any analysis, and why these steps are essential for producing reliable genomic predictions.\n\n Download Slides"
   },
   {
+    "objectID": "animal_selection_exercise.html",
+    "href": "animal_selection_exercise.html",
+    "title": "Special Topics in Animal Selection",
+    "section": "",
+    "text": "These data were simulated using AlphaSimR across five chicken generations to compare pedigree and genomic breeding value predictions for body weight and age at first egg."
+  },
+  {
+    "objectID": "animal_selection_exercise.html#part-0.-download-and-prepare-the-files",
+    "href": "animal_selection_exercise.html#part-0.-download-and-prepare-the-files",
+    "title": "Special Topics in Animal Selection",
+    "section": "Part 0. Download and prepare the files",
+    "text": "Part 0. Download and prepare the files\nDownload the exercise files and save them in one working folder. Ensure that the folder contains the phenotype, pedigree, genotype, SNP map and parameter files, as well as:\n Download exercise files \n\nrenumf90.exe\nblupf90+.exe\nlibiomp5md.dll\n\nOpen Windows Command Prompt (CMD) and navigate to this folder."
+  },
+  {
+    "objectID": "animal_selection_exercise.html#part-1.-run-the-genetic-evaluations-for-bw12",
+    "href": "animal_selection_exercise.html#part-1.-run-the-genetic-evaluations-for-bw12",
+    "title": "Special Topics in Animal Selection",
+    "section": "Part 1. Run the genetic evaluations for BW12",
+    "text": "Part 1. Run the genetic evaluations for BW12\n\n1.1 Renumber the data\n\nOpen renumf90.par and familiarise yourself with its contents, particularly the model, variance components and OPTION statements.\nRun RENUMF90 using the following command. Replace renumf90.log.\n\nrenumf90.exe renumf90.par &gt; renumf90.log\n\nExamine the log and the generated files. What does each file contain? What is the purpose of renumbering?\nMake two copies of the generated renf90.par file and name them:\n\nrenf90_pBLUP.par\nrenf90_ssGBLUP.par\n\n\n\n\n1.2 Pedigree-based BLUP (pBLUP)\nOpen renf90_pBLUP.par.\n\nDisable or remove the options referring to the genotype and SNP map files (for example, OPTION SNP_file and OPTION map_file). Retain the pedigree and model specifications.\nAdd the following options at the end of the parameter file:\n\nOPTION store_accuracy eff orig\nOPTION solfile solutions_pBLUP.txt\nReplace eff with the actual effect number of the additive genetic animal effect in renf90.par. Do not type the word eff in the final parameter file.\n\nSave the parameter file and run BLUPF90+:\n\nblupf90+.exe renf90_pBLUP.par &gt; renf90_pBLUP.log\n\nCheck the log for successful completion. Rename the reliability output file (acc_bf90) either manually or simply use the code below, before running the next analysis:\n\nren acc_bf90 accf90_pBLUP.txt\n\n\n1.3 Single-step genomic BLUP (ssGBLUP)\nOpen renf90_ssGBLUP.par.\n\nRetain the options referring to the genotype and SNP map files. Keep the same traits, model and variance components as in pBLUP.\nAdd the following options, again replacing eff with the animal effect number:\n\nOPTION store_accuracy eff orig\nOPTION solfile solutions_ssGBLUP.txt\n\nSave the parameter file and run:\n\nblupf90+.exe renf90_ssGBLUP.par &gt; renf90_ssGBLUP.log\n\nCheck the log for successful completion and confirm that genomic information was used. Rename the reliability output:\n\nren acc_bf90 accf90_ssGBLUP.txt\nThe store_accuracy option with orig normally produces acc_bf90 containing the following fields: trait, effect, renumbered level, original animal ID, solution and reliability. Check the actual output from your version of BLUPF90+ before renaming it."
+  },
+  {
+    "objectID": "animal_selection_exercise.html#part-2.-prepare-the-results-in-microsoft-excel",
+    "href": "animal_selection_exercise.html#part-2.-prepare-the-results-in-microsoft-excel",
+    "title": "Special Topics in Animal Selection",
+    "section": "Part 2. Prepare the results in Microsoft Excel",
+    "text": "Part 2. Prepare the results in Microsoft Excel\n\nImport accf90_pBLUP.txt and accf90_ssGBLUP.txt into separate Excel worksheets using the appropriate whitespace delimiter.\nImport the original phenotype data into another worksheet in the same workbook.\nUse VLOOKUP with an exact match to retrieve the generation of each animal. Match the original animal ID, not the renumbered level.\nCreate a column called Accuracy by taking the square root of reliability (for valid reliabilities between 0 and 1).\n\n\\[\n\\text{Accuracy} = \\sqrt{\\text{Reliability}}\n\\]"
+  },
+  {
+    "objectID": "animal_selection_exercise.html#part-3.-compare-and-discuss-the-results",
+    "href": "animal_selection_exercise.html#part-3.-compare-and-discuss-the-results",
+    "title": "Special Topics in Animal Selection",
+    "section": "Part 3. Compare and discuss the results",
+    "text": "Part 3. Compare and discuss the results\nPrepare a brief comparison of pBLUP and ssGBLUP for both traits. Compare the same animals within each trait.\n\nCompare the mean accuracy of estimated breeding values by generation for the two methods.\nCompare the estimated breeding values (EBVs) from pBLUP and ssGBLUP. Are the rankings of animals similar?\nIn which generation are genotypes available? Does the difference in accuracy between methods vary across generations? Explain your observations.\nWhich method would you recommend for genetic evaluation of this population, and why?\n\nYou can use appropriate bar plots of mean accuracy and, if useful, plots of EBVs to support your discussion. Do not assume that ssGBLUP must produce higher accuracy for every animal."
+  },
+  {
+    "objectID": "animal_selection_exercise.html#part-4.-hand-in-your-files",
+    "href": "animal_selection_exercise.html#part-4.-hand-in-your-files",
+    "title": "Special Topics in Animal Selection",
+    "section": "Part 4. Hand in your files",
+    "text": "Part 4. Hand in your files\nUpload the following three files to iLearning:\n\nrenf90_pBLUP.log\nrenf90_ssGBLUP.log\nA brief comparison and discussion of your results in a .txt or Word (.docx) file."
+  },
+  {
+    "objectID": "animal_selection_exercise.html#part-5.-challenge-for-your-own-practice",
+    "href": "animal_selection_exercise.html#part-5.-challenge-for-your-own-practice",
+    "title": "Special Topics in Animal Selection",
+    "section": "Part 5. Challenge (For your own practice)",
+    "text": "Part 5. Challenge (For your own practice)\nMask the phenotypes from generation 5, leaving out the genotypes for ssGBLUP.\n\nRun the analysis above and compare pBLUP and ssGBLUP results\nRun the analysis for the other trait (AFE)\nAFE is a sex-limited trait; is it possible to calculate EBVs for Males?"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Special Topics in Animal Selection",
     "section": "",
-    "text": "A short introduction of the programs is provided by Yutaka Masuda at https://masuday.github.io/blupf90_tutorial/introduction_short.html#short-introduction-to-blupf90-programs.\nBriefly as quoted from his text “BLUPF90 is the name of the software. It is also the name of a collection of programs derived from BLUPF90. In the latter case, we will refer to it as the BLUPF90 family or BLUPF90 programs. A concise description can also be found on the official wiki at the University of Georgia (http://nce.ads.uga.edu/wiki/doku.php).\n\nBLUPF90 family of programs is a collection of software in Fortran 90/95 for mixed model computations in animal breeding. The goal of the software is to be as simple as with a matrix package and as efficient as in a programming language.\n\nThe BLUPF90 program creates and solves mixed model equations. It supports various models including the animal model, maternal model, and random regression model with multiple traits. The BLUPF90 family includes several programs for variance component estimation using REML and Gibbs sampling with various models. The set of programs is available on the official website (http://nce.ads.uga.edu) and can be freely used for academic or research purposes.”"
+    "text": "A short introduction of the programs is provided by Yutaka Masuda at https://masuday.github.io/blupf90_tutorial/introduction_short.html#short-introduction-to-blupf90-programs.\nBriefly as quoted from his text “BLUPF90 is the name of the software. It is also the name of a collection of programs derived from BLUPF90. In the latter case, we will refer to it as the BLUPF90 family or BLUPF90 programs. A concise description can also be found on the official wiki at the University of Georgia (http://nce.ads.uga.edu/wiki/doku.php).\n\nBLUPF90 family of programs is a collection of software in Fortran 90/95 for mixed model computations in animal breeding. The goal of the software is to be as simple as with a matrix package and as efficient as in a programming language.\n\nThe BLUPF90 program creates and solves mixed model equations. It supports various models including the animal model, maternal model, and random regression model with multiple traits. The BLUPF90 family includes several programs for variance component estimation using REML and Gibbs sampling with various models. The set of programs is available on the official website (http://nce.ads.uga.edu) and can be freely used for academic or research purposes."
   },
   {
     "objectID": "index.html#a-basic-procedure",
